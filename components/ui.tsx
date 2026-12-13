@@ -1,6 +1,6 @@
 "use client";
 import { Icon } from "@/components/icons";
-import { useId, useState, type ReactNode } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import { money } from "@/lib/format";
 import { useCurrency } from "./context";
 
@@ -44,7 +44,12 @@ export function MoneyField({
   const cur = useCurrency();
   const id = useId();
   const v = Number.isFinite(value) ? value : 0;
-  const hi = max ?? niceMax(v, kind);
+  // The scale is fixed when the field first appears, so dragging never shrinks it under the
+  // pointer. It only grows when a typed (or model-set) value goes past the end.
+  const scale = useRef(max ?? niceMax(v, kind));
+  if (max !== undefined) scale.current = max;
+  else if (v > scale.current) scale.current = niceMax(v, kind);
+  const hi = scale.current;
   const st = step ?? niceStep(hi, kind);
   const [text, setText] = useState<string | null>(null);
   const display = kind === "money" ? money(v, cur) : `${trim(v)}${suffix ?? unit(kind)}`;
