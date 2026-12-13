@@ -1,0 +1,9 @@
+# Cloudflare Pages: `npm run deploy` builds ./out and deploys it with the
+# Functions in ./functions. The AI binding gives Sumwise a live model (Workers AI)
+# with no key; set THESYS_API_KEY / OPENAI_API_KEY / LLM_* as secrets to use another.
+name = "sumwise"
+pages_build_output_dir = "out"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"
