@@ -26,4 +26,4 @@ render them and do every calculation with `lib/finance.ts`.
   the same handler as the Next.js routes. Keep the two in step by changing `lib/chat-core.ts` only.
 - Model: the `AI` binding in `wrangler.toml` (Workers AI, `WORKERS_AI_MODEL` to override). A key set as a
   Pages secret (`THESYS_API_KEY`, `OPENAI_API_KEY`, or `LLM_BASE_URL` + `LLM_API_KEY` + `LLM_MODEL`) wins.
-- Code lives on Codeberg: https://codeberg.org/nwabu001/sumwise
+- Code lives on GitHub: https://github.com/nwabu001/sumwise
